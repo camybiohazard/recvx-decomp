@@ -1764,6 +1764,11 @@ label:
 void bhDrawNtxEffect2D(unsigned int* owp, int ct)
 {
     O_WRK* op;
+
+#ifdef TARGET_PC
+    /* The B.O.W. gas round's full-screen tint follows the Screen effects setting. */
+    if (!pc_overlay_begin(PC_OVL_EFFECT)) return;
+#endif
     
     while (ct--) 
     {
@@ -1774,6 +1779,9 @@ void bhDrawNtxEffect2D(unsigned int* owp, int ct)
             njDrawPolygon(op->pvp, op->pn, 1);
         } 
     }
+#ifdef TARGET_PC
+    pc_overlay_end();
+#endif
 } 
 
 // 100% matching!
