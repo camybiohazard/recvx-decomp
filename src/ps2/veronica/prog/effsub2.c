@@ -3397,6 +3397,9 @@ void bhEff_E12_FireBurstDraw(O_WRK* owp)
         op = *opp++;
         
         num--;
+#ifdef TARGET_PC
+        pc_effect_tag(op);   /* frame interpolation: each fire its own effect, not the manager's n-th polygon */
+#endif
         
         njPushMatrixEx();
         njPushMatrixEx();

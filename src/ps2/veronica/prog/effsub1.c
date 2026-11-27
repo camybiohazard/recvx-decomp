@@ -4935,6 +4935,9 @@ void bhDraw022(O_WRK* op)
     {
         if (exp->flg != 0) 
         {
+#ifdef TARGET_PC
+            pc_effect_part(i);   /* frame interpolation: this slot pairs with itself */
+#endif
             uvp = &uvinfo[exp->ct];
             
             scl.x = 8.0f * (op->sxb * uvp->xs);
@@ -5321,6 +5324,9 @@ void bhDraw024(O_WRK* op)
     {
         if (exp->flg != 0) 
         {
+#ifdef TARGET_PC
+            pc_effect_part(i);   /* frame interpolation: this slot pairs with itself */
+#endif
             if ((unsigned short)exp->flg == 1)
             {
                 njColorBlendingMode(0, 8);
@@ -6357,6 +6363,9 @@ void bhDraw107(O_WRK* op)
     
     while (i-- != 0)
     {
+#ifdef TARGET_PC
+        pc_effect_part(i);   /* frame interpolation: this slot pairs with itself */
+#endif
         uvp = &uvinfo[erp->ay];
         
         tv[0].u = uvp->u;

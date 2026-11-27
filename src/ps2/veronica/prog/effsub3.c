@@ -1415,6 +1415,9 @@ static void bhEff_PtclSpriteDrawB(O_WRK* oP)
     
     for (; stg_num > 0; stg_num--, stg_no++)
     {
+#ifdef TARGET_PC
+        pc_effect_part(stg_no);   /* frame interpolation: this slot pairs with itself */
+#endif
         scl  = e02aP->stg_scl[stg_no];
         bufP = e02aP->stg_buf[stg_no];
         
@@ -1462,6 +1465,9 @@ static void bhEff_PtclLineDraw(O_WRK* oP)
 
     for (; stg_num > 0; stg_no++, stg_num--) 
     {
+#ifdef TARGET_PC
+        pc_effect_part(stg_no);   /* frame interpolation: this slot pairs with itself */
+#endif
         col = e02aP->stg_col[stg_no];
         
         dirP = &e02aP->vtx_dir[15];
@@ -2713,6 +2719,9 @@ void bhEff308Drw(OR_WORK* orP)
     {
         if (*timP != 0) 
         {
+#ifdef TARGET_PC
+            pc_effect_part(i);   /* frame interpolation: this slot pairs with itself */
+#endif
             p3cP->p   = r08P->VtxBuf[i];
             p3cP->col = (NJS_COLOR*)r08P->VtxCol[i];
             p3cP->tex = NULL;
@@ -2998,6 +3007,9 @@ static void ryRapTexDrw(NJS_TEXLIST* texP, int tex_id, rap_tex_typ* rtP)
     
     for (; rtP != NULL; rtP = rtP->nextP) 
     {
+#ifdef TARGET_PC
+        pc_effect_part((unsigned int)((uintptr_t)rtP / sizeof(*rtP)));   /* frame interpolation: this slot pairs with itself */
+#endif
         njSetMatrix(NULL, cam.mtx);
         
         njTranslateV(NULL, &rtP->dsp_wrk.vtx_pos);

@@ -952,8 +952,14 @@ void bhDrawEffect()
     
     for (i = 0; i < sys->ef_fncn; i++)
     {
+#ifdef TARGET_PC
+        pc_effect_tag(sys->ef_fnc[i]);   /* frame interpolation: effects with their own draw function too */
+#endif
         sys->ef_fnc[i]->func(sys->ef_fnc[i]);
     }
+#ifdef TARGET_PC
+    pc_effect_tag(NULL);
+#endif
     
     for (i = 5; 0 <= i; i--) 
     {
